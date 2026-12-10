@@ -1,0 +1,25 @@
+# This is a calibration template, NOT measured references for this mission.
+# Confirm the actual black-square tag size and the correct camera calibration.
+# Intrinsics below come from the existing grid_line_mission detector; they
+# disagree with usb_cam/config/camera_info.yaml and must be checked on the robot.
+calibration_verified: false
+tag_size_m: 0.05
+image_width: 640
+image_height: 480
+camera_frame: camera
+camera_matrix: [302.9872197, 0.0, 305.9790068, 0.0, 303.7793262, 203.8689593, 0.0, 0.0, 1.0]
+distortion_coefficients: [0.05972112273, -0.1346435185, 0.001054253329, -0.002846053374, 0.05233214159]
+# Example only: camera 0.20 m forward, 0.24 m above base, optical axis
+# pointing forward/down 30 degrees. Rows map optical coordinates to base.
+# ROS base: x forward, y left, z up. Optical: x right, y down, z forward.
+# Measure/replace this matrix; do not copy an ambiguous pitch sign from old notes.
+base_from_camera:
+  - [0.0, -0.5, 0.866025403784, 0.20]
+  - [-1.0, 0.0, 0.0, 0.0]
+  - [0.0, -0.866025403784, -0.5, 0.24]
+  - [0.0, 0.0, 0.0, 1.0]
+# Teach all 17 surveyed stops: Tag ID n corresponds to (16 - n) * 0.50 m.
+# Tag 16 is the start, Tag 0 is the 8.00 m endpoint; see route_stations.csv.
+# Old references (including Tag 1 previously placed at 1 m) must not be
+# silently reused after changing tag placement or actual printed black size.
+stations: {}

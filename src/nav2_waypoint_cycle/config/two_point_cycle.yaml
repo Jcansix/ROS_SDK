@@ -1,0 +1,15 @@
+nav2_waypoint_cycle:
+  ros__parameters:
+    frame_id: map
+    action_name: /navigate_to_pose
+    cycle_enabled: true
+    start_at_a: true
+    goal_pause_sec: 1.0
+
+    # Replace these map-frame values with the two points measured in RViz.
+    point_a_x: 0.0
+    point_a_y: 0.0
+    point_a_yaw: 0.0
+    point_b_x: 2.0
+    point_b_y: 0.0
+    point_b_yaw: 3.1415926

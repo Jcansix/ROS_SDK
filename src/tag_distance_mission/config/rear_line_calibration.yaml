@@ -1,0 +1,6 @@
+# 2026-11-02: rear module re-zeroed with vehicle aligned to the visual center
+# of the energized black/yellow line; 15 s capture mean was approximately 26.7.
+# Applies only to ROS follower control; EML2 raw telemetry remains unchanged.
+distance_rear_line_follower:
+  ros__parameters:
+    error_offset: 27

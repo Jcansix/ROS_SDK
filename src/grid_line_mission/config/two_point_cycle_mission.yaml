@@ -1,0 +1,25 @@
+two_point_cycle_mission:
+  ros__parameters:
+    tag_topic: /grid/tag_id
+    pose_topic: /grid/tag_pose
+    imu_topic: /imu/data
+    line_topic: /em_line
+    follow_enable_topic: /em_line_follow_enable
+    cmd_vel_topic: /cmd_vel
+    status_topic: /grid/two_point_cycle_status
+    tag_a_id: 0
+    tag_b_id: 1
+    turn_speed_rad_s: 0.18
+    turn_tolerance_rad: 0.087
+    turn_timeout_sec: 25.0
+    line_confirm_count: 3
+    reference_dir: ''
+    tag_a_reference_file: ''
+    tag_b_reference_file: ''
+    pose_yaw_tolerance_deg: 5.0
+    pose_max_error_deg: 20.0
+    pose_correction_speed_rad_s: 0.10
+    pose_correction_kp: 0.8
+    pose_confirm_count: 3
+    pose_max_age_sec: 0.5
+    pose_correction_timeout_sec: 8.0

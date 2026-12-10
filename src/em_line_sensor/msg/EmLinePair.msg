@@ -1,0 +1,16 @@
+std_msgs/Header header
+uint32 sequence
+bool front_detected
+int16 front_error
+int16 front_position
+uint16 front_sum
+uint16 front_left
+uint16 front_middle
+uint16 front_right
+bool rear_detected
+int16 rear_error
+int16 rear_position
+uint16 rear_sum
+uint16 rear_left
+uint16 rear_middle
+uint16 rear_right

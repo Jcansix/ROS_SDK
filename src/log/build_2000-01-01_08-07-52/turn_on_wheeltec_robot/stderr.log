@@ -1,0 +1,51 @@
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_generator_c/rosidl_generator_c' has modification time 785871789 s in the future
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_generator_cpp/rosidl_generator_cpp' has modification time 785871791 s in the future
+gmake[2]: Warning: File '/home/wheeltec/wheeltec_ros2/src/turn_on_wheeltec_robot/src/wheeltec_robot.cpp' has modification time 787823210 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_generator_c/rosidl_generator_c' has modification time 785871786 s in the future
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_cpp/rosidl_typesupport_cpp' has modification time 785871779 s in the future
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_fastrtps_cpp/rosidl_typesupport_fastrtps_cpp' has modification time 753227942 s in the future
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_introspection_cpp/rosidl_typesupport_introspection_cpp' has modification time 785871790 s in the future
+[01m[K/home/wheeltec/wheeltec_ros2/src/turn_on_wheeltec_robot/src/wheeltec_robot.cpp:734:70:[m[K [01;35m[Kwarning: [m[Kbackslash and newline separated by space
+  734 |   ("/set_charge",std::bind(&turn_on_robot::Set_Charge_Callback,this, \
+      |                                                                       
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_cpp/rosidl_typesupport_cpp' has modification time 785871777 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_introspection_cpp/rosidl_typesupport_introspection_cpp' has modification time 785871788 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_fastrtps_cpp/rosidl_typesupport_fastrtps_cpp' has modification time 753227940 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_fastrtps_c/rosidl_typesupport_fastrtps_c' has modification time 753227938 s in the future
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_introspection_c/rosidl_typesupport_introspection_c' has modification time 785871790 s in the future
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_c/rosidl_typesupport_c' has modification time 785871777 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_c/rosidl_typesupport_c' has modification time 785871775 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_introspection_c/rosidl_typesupport_introspection_c' has modification time 785871787 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_fastrtps_c/rosidl_typesupport_fastrtps_c' has modification time 753227935 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File '/home/wheeltec/wheeltec_ros2/src/turn_on_wheeltec_robot/msg/Position.msg' has modification time 787823198 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_generator_py/rosidl_generator_py' has modification time 721238071 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File '/usr/lib/aarch64-linux-gnu/libpython3.10.so' has modification time 801680622 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File '/usr/lib/aarch64-linux-gnu/libpython3.10.so' has modification time 801680621 s in the future
+gmake[2]: Warning: File '/usr/lib/aarch64-linux-gnu/libpython3.10.so' has modification time 801680621 s in the future
+gmake[2]: Warning: File '/usr/lib/aarch64-linux-gnu/libpython3.10.so' has modification time 801680621 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[01m[K/home/wheeltec/wheeltec_ros2/src/turn_on_wheeltec_robot/src/wheeltec_robot.cpp:[m[K In member function ‘[01m[Kbool turn_on_robot::Get_Sensor_Data()[m[K’:
+[01m[K/home/wheeltec/wheeltec_ros2/src/turn_on_wheeltec_robot/src/wheeltec_robot.cpp:381:50:[m[K [01;35m[Kwarning: [m[KISO C++ forbids variable length array ‘[01m[KReceive_Data_Tr[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wvla-Wvla]8;;[m[K]
+  381 |   uint8_t Receive_Data_Pr[RECEIVE_DATA_SIZE]={0},[01;35m[KReceive_Data_Tr[m[K[temp]={0}; //Temporary variable to save the data of the lower machine //临时变量，保存下位机数据
+      |                                                  [01;35m[K^~~~~~~~~~~~~~~[m[K
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.

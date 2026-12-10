@@ -1,0 +1,16 @@
+{
+  "active_reference_backup": "stations_reflector_16_to_0_tag15_rezero_20261024.yaml",
+  "sha256": "6150774bc5d88632a305292be30cd60d848469fb449747309a5a8514ff6ec46f",
+  "changed_stations": [
+    15
+  ],
+  "observation_tag": 14,
+  "old_reference_backup": "stations_reflector_16_to_0.yaml",
+  "old_sha256": "388f0eed3154e0dabca1a2254c8e369f87304319abf107b26bb300be4e432afd",
+  "independent_zero_check_30_frames": {
+    "forward_cm": 0.0,
+    "lateral_cm": -0.01,
+    "heading_deg": 0.01
+  },
+  "motion_started": false
+}

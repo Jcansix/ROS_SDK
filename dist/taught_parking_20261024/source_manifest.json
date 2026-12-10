@@ -1,0 +1,20 @@
+{
+  "tag_distance_mission/control.py": "a1e43a1786941d552c078dcb7fedcba3a1b9ae5a428c17957a4e467e5f5a6fca",
+  "tag_distance_mission/reflector.py": "acdfe07dc2181d4ca3175d139519310a7c721be60b8ece62eba90dc330013d62",
+  "tag_distance_mission/mission_node.py": "06cd30da58dc37b06841193e0276f1247448c416783f6dded5f8030b3b974ce9",
+  "tag_distance_mission/teach_auto.py": "454b813a0c2dad21404ffe931417b2f0a7ee355c9437e0b3ac5d1452faf138ae",
+  "config/mission.yaml": "058244c9fc4b1a884aa3e64ce8782f388b34cdc138dc08ff702a6934b1eecdb2",
+  "test/test_taught_parking.py": "c7acc0020bc63d76b423c6823c96ea58ebd8e79f3d1dac33f5654d6b4fec2504",
+  "test/test_ros_integration.py": "766282835c57d69c37ae72e7ffa21ad27cf5acaead48e8197b719e06ca5a4f5f",
+  "source_archive_sha256": "db97eef342774185de918c99b9a7d051c70913417920c7d8b93af75b86e54dd0",
+  "tag_distance_mission/vision.py": "1aa129380dec0eaafe7884b49002a3b16b54a6599e838c13114a027bc50bc708",
+  "tag_distance_mission/vision_node.py": "c60c935547f14eb22c44354673def963096faaed93f149a253107bdaa4c80532",
+  "test/test_vision.py": "6d7c1e0067cebdb0b8289bb9fd110b5e990a39d3677eda3a3fb8e5d4c38b408f",
+  "test/fixtures/tag14_approach_4cm.png": "19595a9244eb7095f7965698defe95b115e15691dcfe3640b0e47dbc3fcb9488",
+  "test/fixtures/tag14_approach_calibration.json": "8ab671152f9c62ab9dbcfc66cf6e4ddf385ccd46091546bb8485ead87b2d867b",
+  "tag_distance_mission/zero_reference.py": "6975efa26599282e28cf37f05de6f30fbd22ff077ef5f99b4164fbf6a7816730",
+  "tools/check_station_zero.py": "8c07ee3289d3f7cb24c34ba2105f972d236cd9b9cefbb3df8b13c34234178c41",
+  "test/test_zero_reference.py": "4bcc3363375a86bd2f303fa5d190f4eb63db97989187609234ab3f5b6131a4fd",
+  "test/test_ros_reload.py": "6bd561533683ac08f5525ea485c48047d6a86e6710282140b02627735ca1b62b",
+  "test/test_ros_zero_check.py": "3112697cd1963a88bf5870de629f2b50b2b30591ef50c667aa0da3e76a62bdd9"
+}

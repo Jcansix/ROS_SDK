@@ -1,0 +1,57 @@
+tag_distance_mission:
+  ros__parameters:
+    route: [16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+    segment_m: 0.5
+    reference_mode: reflector_next_tag
+    use_taught_parking: true
+    round_trip: true
+    turnaround_tag: 1
+    return_speed_mps: 0.2
+    return_end_slow_distance_m: 0.30
+    return_home_search_speed_mps: 0.04
+    return_home_search_extra_m: 0.10
+    return_home_search_timeout_sec: 20.0
+    return_home_capture_m: 0.07
+    reverse_max_angular_radps: 0.15
+    reverse_angular_accel_radps2: 0.3
+    reverse_center_gain: 0.002
+    reverse_front_heading_gain: 0.003
+    reverse_yaw_damping: 0.25
+    reverse_heading_filter_sec: 0.1
+    reverse_heading_guidance_filter_sec: 0.1
+    reverse_heading_confirm_samples: 3
+    reverse_heading_correction_limit_radps: 0.01
+    # Field-tested with reverse motion: retain the front follower turn sign.
+    reverse_front_steering_sign: 1.0
+    # Reduce front control authority during reverse to suppress oscillation.
+    reverse_front_turn_scale: 0.5
+    reverse_rear_assist_fraction: 0.25
+    reverse_heading_min_scale: 0.75
+    reverse_turn_activation_error: 5.0
+    reverse_min_effective_angular_radps: 0.04
+    taught_approach_m: 0.04
+    taught_forward_tolerance_m: 0.02
+    taught_trim_step_m: 0.04
+    taught_trim_speed_mps: 0.04
+    taught_reverse_max_m: 0.10
+    taught_max_trim_steps: 10
+    taught_trim_timeout_sec: 8.0
+    reflector_camera_x_m: -0.375
+    reflector_camera_y_m: 0.0
+    intermediate_stop_m: 0.0
+    intermediate_dwell_sec: 5.0
+    cruise_mps: 0.2
+    minimum_mps: 0.015
+    slow_distance_m: 0.10
+    stop_allowance_m: 0.008
+    station_tolerance_m: 0.06
+    max_start_error_m: 0.15
+    max_lateral_m: 0.06
+    max_heading_rad: 0.174533
+    dwell_sec: 5.0
+    settle_sec: 0.5
+    sensor_timeout_sec: 0.3
+    pose_timeout_sec: 0.5
+    tag_samples: 8
+    tag_wait_sec: 30.0
+    travel_timeout_sec: 60.0

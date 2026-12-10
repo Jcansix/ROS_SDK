@@ -1,0 +1,336 @@
+两点往返：激光雷达/Nav2 定点 + 电磁模块直线循迹 使用说明
+========================================================
+
+一、方案说明
+------------
+
+本方案用于实现小车在 A 点和 B 点之间来回运行：
+
+1. 每次启动时，把车放在固定起点 A。
+2. 主管节点把 A 点作为 Nav2/AMCL 初始位姿。
+3. A -> B 中间直线段由电磁模块循迹，电磁循迹节点发布 /cmd_vel。
+4. 到达估算距离后关闭电磁循迹，再由 Nav2 使用激光雷达定位并修正到 B 点。
+5. B -> A 同理：电磁循迹走直线，Nav2 修正到 A 点。
+6. 循环次数 cycle_count 为 0 时一直往返。
+
+注意：激光雷达本身不是“初始化起点”的模块，真正初始化起点的是 Nav2 的 AMCL 初始位姿。
+激光雷达负责提供 /scan，AMCL 根据 /scan 和地图匹配当前位置。
+所以每次启动要把车实际放在固定 A 点，否则 setInitialPose(A) 会和真实位置不一致。
+
+速度互斥原则：
+同一时间只能有一个节点控制 /cmd_vel。
+电磁循迹阶段：开启 /em_line_follow_enable，电磁循迹节点发布速度，Nav2 不发目标速度。
+Nav2 修正阶段：关闭 /em_line_follow_enable，电磁循迹节点停止发布速度，Nav2 接管运动。
+不要同时开启键盘遥控、原来的 nav2_waypoint_cycle 或其他会发布 /cmd_vel 的程序。
+
+
+二、上车编译命令
+----------------
+
+以下命令在 RDK X5 / Ubuntu ROS2 Humble 环境执行。
+如果你的工作空间不是 /home/wheeltec/wheeltec_ros2，请把路径换成实际路径。
+
+终端 1：
+
+source /opt/ros/humble/setup.bash
+cd /home/wheeltec/wheeltec_ros2
+colcon build --packages-select em_line_sensor wheeltec_path_follow
+source install/setup.bash
+
+如果修改过依赖包或第一次整体编译，也可以执行：
+
+source /opt/ros/humble/setup.bash
+cd /home/wheeltec/wheeltec_ros2
+colcon build
+source install/setup.bash
+
+
+三、先单独检查电磁模块
+----------------------
+
+1. 检查串口别名是否存在：
+
+ls -l /dev/em_line_sensor
+
+正常应看到 /dev/em_line_sensor 指向一个 ttyUSB 或 ttyACM 设备。
+如果没有这个设备，需要先执行 em_line_sensor 包里的 udev 配置脚本，或检查模块接线、USB、权限。
+
+2. 启动电磁传感器节点：
+
+source /opt/ros/humble/setup.bash
+source /home/wheeltec/wheeltec_ros2/install/setup.bash
+ros2 launch em_line_sensor em_line_sensor.launch.py
+
+3. 另开终端查看电磁数据：
+
+source /opt/ros/humble/setup.bash
+source /home/wheeltec/wheeltec_ros2/install/setup.bash
+ros2 topic echo /em_line
+
+把传感器放到电磁线附近，确认 /em_line 数据会变化。
+
+4. 单独测试循迹开关：
+
+终端 1 启动循迹节点，但默认不允许它发速度：
+
+source /opt/ros/humble/setup.bash
+source /home/wheeltec/wheeltec_ros2/install/setup.bash
+ros2 launch em_line_sensor em_line_follower.launch.py follow_enabled:=false
+
+终端 2 开启循迹：
+
+source /opt/ros/humble/setup.bash
+source /home/wheeltec/wheeltec_ros2/install/setup.bash
+ros2 topic pub /em_line_follow_enable std_msgs/msg/Bool "{data: true}" --once
+
+终端 2 关闭循迹：
+
+ros2 topic pub /em_line_follow_enable std_msgs/msg/Bool "{data: false}" --once
+
+第一次测试建议把车轮架空，确认速度方向和转向方向正确后再落地低速测试。
+
+
+四、如何确定 A 点和 B 点坐标
+----------------------------
+
+坐标必须在 map 坐标系下确定。也就是说，要先有一张地图 WHEELTEC.yaml，或者先完成建图并保存地图。
+
+推荐流程如下：
+
+1. 把车放到固定起点 A，车头朝向你希望 A -> B 出发的方向。
+
+2. 启动底盘：
+
+source /opt/ros/humble/setup.bash
+source /home/wheeltec/wheeltec_ros2/install/setup.bash
+ros2 launch turn_on_wheeltec_robot turn_on_wheeltec_robot.launch.py
+
+3. 另开终端启动雷达：
+
+source /opt/ros/humble/setup.bash
+source /home/wheeltec/wheeltec_ros2/install/setup.bash
+ros2 launch turn_on_wheeltec_robot wheeltec_lidar.launch.py
+
+4. 另开终端启动 Nav2 定位导航。
+这里直接启动 bringup_launch.py，不使用 wheeltec_nav2.launch.py，因为 wheeltec_nav2.launch.py 会额外启动 nav2_waypoint_cycle。
+
+source /opt/ros/humble/setup.bash
+source /home/wheeltec/wheeltec_ros2/install/setup.bash
+ros2 launch wheeltec_nav2 bringup_launch.py \
+  map:=/home/wheeltec/wheeltec_ros2/install/wheeltec_nav2/share/wheeltec_nav2/map/WHEELTEC.yaml \
+  params_file:=/home/wheeltec/wheeltec_ros2/install/wheeltec_nav2/share/wheeltec_nav2/param/wheeltec_params/param_mini_mec.yaml
+
+如果你的车型不是麦克纳姆 mini_mec，把 param_mini_mec.yaml 换成对应车型参数文件。
+
+5. 另开终端启动 RViz：
+
+source /opt/ros/humble/setup.bash
+source /home/wheeltec/wheeltec_ros2/install/setup.bash
+ros2 launch wheeltec_rviz2 wheeltec_rviz.launch.py
+
+6. 在 RViz 里使用 2D Pose Estimate。
+点击地图上的 A 点位置，拖动箭头方向，使箭头和车头实际方向一致。
+然后轻轻移动小车一小段，让 AMCL 粒子云收敛到车身附近。
+
+7. 读取 A 点坐标：
+
+source /opt/ros/humble/setup.bash
+source /home/wheeltec/wheeltec_ros2/install/setup.bash
+ros2 topic echo /amcl_pose
+
+记录下面几个值：
+
+pose.pose.position.x        记为 pose_a_x
+pose.pose.position.y        记为 pose_a_y
+pose.pose.orientation.z     用于计算 yaw
+pose.pose.orientation.w     用于计算 yaw
+
+如果 ros2 topic echo 一直输出，看到稳定数值后 Ctrl+C 停止。
+
+8. 把车移动到 B 点。
+可以用键盘遥控，也可以手推到 B 点后重新在 RViz 用 2D Pose Estimate 对准。
+键盘遥控命令为：
+
+source /opt/ros/humble/setup.bash
+source /home/wheeltec/wheeltec_ros2/install/setup.bash
+ros2 run wheeltec_robot_keyboard wheeltec_keyboard
+
+到 B 点后，同样读取 /amcl_pose，记录：
+
+pose.pose.position.x        记为 pose_b_x
+pose.pose.position.y        记为 pose_b_y
+pose.pose.orientation.z     用于计算 yaw
+pose.pose.orientation.w     用于计算 yaw
+
+9. 四元数 z/w 转 yaw 的公式：
+
+yaw = atan2(2 * w * z, 1 - 2 * z * z)
+
+可以用下面命令计算，把 z 和 w 换成 /amcl_pose 里读到的值：
+
+python3 -c "import math; z=0.0; w=1.0; print(math.atan2(2*w*z, 1-2*z*z))"
+
+算出来的 yaw 单位是弧度，直接填到 pose_a_yaw 或 pose_b_yaw。
+
+10. 如果 A 点和 B 点是一条直线，方向也可以直接用 A/B 坐标计算：
+
+yaw_A = atan2(B_y - A_y, B_x - A_x)
+yaw_B = yaw_A + pi
+
+可以用下面命令计算，把数值换成你实际记录的 A/B 坐标：
+
+python3 -c "import math; ax=0.0; ay=0.0; bx=2.0; by=0.0; yaw_a=math.atan2(by-ay,bx-ax); yaw_b=yaw_a+math.pi; print('pose_a_yaw=', yaw_a); print('pose_b_yaw=', yaw_b)"
+
+例子：
+A=(0.0, 0.0)，B=(2.0, 0.0)
+则 pose_a_yaw 约为 0.0，pose_b_yaw 约为 3.1415926。
+
+
+五、运行两点往返总 launch
+-------------------------
+
+总 launch 会统一启动：
+底盘、雷达、Nav2 bringup、电磁传感器、电磁循迹节点、两点往返主管节点。
+
+运行前不要再单独启动 wheeltec_nav2.launch.py、nav2_waypoint_cycle、键盘遥控或其他 /cmd_vel 控制程序。
+
+示例 1：使用默认地图和默认参数，A/B 间距 2 米，循环往返：
+
+source /opt/ros/humble/setup.bash
+source /home/wheeltec/wheeltec_ros2/install/setup.bash
+ros2 launch wheeltec_path_follow two_point_roundtrip.launch.py \
+  pose_a_x:=0.0 pose_a_y:=0.0 pose_a_yaw:=0.0 \
+  pose_b_x:=2.0 pose_b_y:=0.0 pose_b_yaw:=3.1415926 \
+  line_distance_m:=2.0 \
+  cycle_count:=0
+
+示例 2：只往返 3 次：
+
+ros2 launch wheeltec_path_follow two_point_roundtrip.launch.py \
+  pose_a_x:=0.0 pose_a_y:=0.0 pose_a_yaw:=0.0 \
+  pose_b_x:=2.0 pose_b_y:=0.0 pose_b_yaw:=3.1415926 \
+  line_distance_m:=2.0 \
+  cycle_count:=3
+
+示例 3：指定地图和参数文件：
+
+ros2 launch wheeltec_path_follow two_point_roundtrip.launch.py \
+  map:=/home/wheeltec/wheeltec_ros2/install/wheeltec_nav2/share/wheeltec_nav2/map/WHEELTEC.yaml \
+  params:=/home/wheeltec/wheeltec_ros2/install/wheeltec_nav2/share/wheeltec_nav2/param/wheeltec_params/param_mini_mec.yaml \
+  pose_a_x:=0.0 pose_a_y:=0.0 pose_a_yaw:=0.0 \
+  pose_b_x:=2.0 pose_b_y:=0.0 pose_b_yaw:=3.1415926 \
+  line_distance_m:=2.0 \
+  cycle_count:=0
+
+
+六、参数说明
+------------
+
+pose_a_x / pose_a_y：
+A 点在 map 坐标系下的位置，单位米。
+
+pose_a_yaw：
+A 点车头方向，单位弧度。一般设置为 A -> B 的方向。
+
+pose_b_x / pose_b_y：
+B 点在 map 坐标系下的位置，单位米。
+
+pose_b_yaw：
+B 点车头方向，单位弧度。一般设置为 B -> A 的方向，即 pose_a_yaw + pi。
+
+line_distance_m：
+每一段电磁循迹直线距离，单位米。
+如果设置为 -1.0，会自动用 A/B 坐标距离计算。
+建议第一次实车测试时显式填写，例如 2.0。
+
+cycle_count：
+往返次数。
+0 表示无限循环。
+1 表示 A -> B -> A 一次。
+3 表示 A -> B -> A 重复三次。
+
+nav_timeout_sec：
+Nav2 修正到 A 点或 B 点的最长时间，默认 180 秒。
+
+line_timeout_sec：
+电磁循迹单段最长时间，默认 60 秒。
+如果距离没有走够但超时，会关闭电磁循迹，然后尝试用 Nav2 修正到目标点。
+
+line_enable_topic：
+电磁循迹开关话题，默认 /em_line_follow_enable。
+一般不需要修改。
+
+cmd_vel_topic：
+底盘速度话题，默认 /cmd_vel。
+一般不需要修改。
+
+odom_topic：
+里程计话题，默认 /odom。
+主管节点用它估算电磁循迹阶段已经走了多远。
+
+
+七、首次实车调试建议
+--------------------
+
+1. 先架空轮子测试电磁循迹开关，确认开启和关闭有效。
+2. 再落地低速测试，先把 line_distance_m 设置小一点，例如 0.3 或 0.5。
+3. 确认电磁线方向正确后，再改成实际 A/B 距离。
+4. 确认 A 点每次启动的位置和朝向固定。
+5. 确认地图和实际环境一致，激光雷达 /scan 正常，RViz 里机器人位置不会明显飘。
+6. 确认急停按钮可用，第一次运行时人在旁边看护。
+7. 不要同时运行键盘遥控、原 waypoint_cycle、其他巡线程序或其他会发布 /cmd_vel 的节点。
+
+
+八、常用排查命令
+----------------
+
+查看谁在发布 /cmd_vel：
+
+ros2 topic info /cmd_vel -v
+
+查看电磁循迹开关：
+
+ros2 topic echo /em_line_follow_enable
+
+手动关闭电磁循迹：
+
+ros2 topic pub /em_line_follow_enable std_msgs/msg/Bool "{data: false}" --once
+
+查看雷达：
+
+ros2 topic echo /scan
+
+查看定位：
+
+ros2 topic echo /amcl_pose
+
+查看里程计：
+
+ros2 topic echo /odom
+
+查看 Nav2 节点：
+
+ros2 node list | grep -E "amcl|bt_navigator|controller|planner|map_server"
+
+
+九、最终填参模板
+----------------
+
+把下面的 0.0 / 2.0 等数值换成实际标定结果：
+
+source /opt/ros/humble/setup.bash
+source /home/wheeltec/wheeltec_ros2/install/setup.bash
+ros2 launch wheeltec_path_follow two_point_roundtrip.launch.py \
+  pose_a_x:=填写A点x pose_a_y:=填写A点y pose_a_yaw:=填写A点yaw \
+  pose_b_x:=填写B点x pose_b_y:=填写B点y pose_b_yaw:=填写B点yaw \
+  line_distance_m:=填写A到B的电磁直线距离 \
+  cycle_count:=0
+
+例：
+
+ros2 launch wheeltec_path_follow two_point_roundtrip.launch.py \
+  pose_a_x:=0.0 pose_a_y:=0.0 pose_a_yaw:=0.0 \
+  pose_b_x:=2.0 pose_b_y:=0.0 pose_b_yaw:=3.1415926 \
+  line_distance_m:=2.0 \
+  cycle_count:=0
+

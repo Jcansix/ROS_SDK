@@ -1,0 +1,381 @@
+WHEELTEC tag_distance_mission 常用操作命令
+适用车辆：wheeltec@192.168.0.100
+更新日期：2026-10-29
+
+================================================================================
+0. 安全说明
+================================================================================
+
+1. ROS 命令只能启动/关闭底盘驱动、相机驱动和电磁采集程序，不能给电磁导线或
+   增益放大器上电。必须现场确认电磁导线已通电、增益放大器已打开。
+2. 同一时间只能有一个程序向 /cmd_vel 发布速度。运行完整任务、独立倒车测试、
+   键盘遥控或导航前，必须停止其他速度发布者。
+3. Ctrl+C 是停止 launch 的正常方式。teach_sensors.launch.py 中的电磁节点配置了
+   自动重启，单独杀死 em_line_sensor_node 后它可能被重新拉起。
+4. 实车首次使用新参数时，先低速、短距离测试，并保持急停可操作。
+
+================================================================================
+1. 登录小车并加载环境
+================================================================================
+
+在电脑终端执行：
+
+ssh wheeltec@192.168.0.100
+
+登录后，每个新终端都执行：
+
+source /opt/ros/humble/setup.bash
+source ~/wheeltec_ros2/install/setup.bash
+
+检查当前运行节点：
+
+ros2 node list
+
+检查底盘速度接收入口和发布者：
+
+ros2 topic info /cmd_vel
+
+正常情况下：
+
+- /cmd_vel 的 Subscription count 至少为 1，表示底盘节点正在接收速度。
+- 未运行任务或遥控时，Publisher count 应为 0。
+- 运行独立倒车脚本时，Publisher count 应为 1，且只能属于该脚本。
+
+检查串口设备：
+
+ls -l /dev/wheeltec_controller /dev/em_line_sensor /dev/ttyUSB* /dev/ttyACM*
+
+================================================================================
+2. 单独开启/关闭底盘
+================================================================================
+
+只启动底盘驱动：
+
+ros2 launch turn_on_wheeltec_robot base_serial.launch.py
+
+该 launch 将 /cmd_vel 发送给底盘控制器：
+
+/cmd_vel -> wheeltec_robot_node -> /dev/wheeltec_controller -> STM32
+
+检查里程计：
+
+ros2 topic echo /odom --once
+ros2 topic hz /odom
+
+关闭底盘：在前台运行 base_serial.launch.py 的终端按 Ctrl+C。
+
+如果底盘是由 teach_sensors.launch.py 启动的，也应停止整个 teach_sensors
+launch，而不是只杀 wheeltec_robot_node：
+
+在该 launch 的前台终端按 Ctrl+C
+
+说明：teach_sensors.launch.py 的 start_base 参数只在启动时生效，不能在线切换。
+
+================================================================================
+3. 单独开启/关闭电磁模块
+================================================================================
+
+先确认实际串口。常见名称：
+
+/dev/em_line_sensor
+/dev/ttyUSB0
+/dev/ttyACM0
+
+默认使用设备别名：
+
+ros2 launch em_line_sensor em_line_sensor.launch.py \
+  port_name:=/dev/em_line_sensor \
+  require_pair:=true
+
+没有 /dev/em_line_sensor 时，改用车尾实际 ESP32 串口，例如：
+
+ros2 launch em_line_sensor em_line_sensor.launch.py \
+  port_name:=/dev/ttyUSB0 \
+  require_pair:=true
+
+检查前后双模块数据：
+
+ros2 topic echo /em_line_pair --once
+ros2 topic hz /em_line_pair
+
+期望：
+
+- rear_detected: 1
+- rear_error: 车尾中心对线时约 21
+- front_detected: 车头检测到线时为 1
+
+关闭电磁采集：在前台运行 em_line_sensor.launch.py 的终端按 Ctrl+C。
+
+注意：该 launch 的节点带 respawn=true。不要直接杀死 em_line_sensor_node，
+否则 launch 可能在 2 秒后重新启动它。
+
+================================================================================
+4. 使用 teach_sensors.launch.py 组合开启设备
+================================================================================
+
+teach_sensors.launch.py 可启动：
+
+- 底盘：start_base
+- USB 相机：start_camera
+- 电磁双模块采集：start_line
+- Tag 视觉检测器：start_detector
+
+默认参数：
+
+start_base=true
+start_camera=true
+start_line=true
+start_detector=true
+video_device=/dev/video0
+line_port=/dev/ttyUSB0
+
+角反参考文件默认位置：
+
+~/wheeltec_ros2/calibration/tag_distance_mission/stations_reflector_16_to_0.yaml
+
+4.1 启动全部底盘、相机、电磁和 Tag 检测器
+
+ros2 launch tag_distance_mission teach_sensors.launch.py \
+  references_file:=$HOME/wheeltec_ros2/calibration/tag_distance_mission/stations_reflector_16_to_0.yaml
+
+4.2 启动底盘 + 相机 + 电磁，不启动 Tag 检测器
+
+ros2 launch tag_distance_mission teach_sensors.launch.py \
+  references_file:=$HOME/wheeltec_ros2/calibration/tag_distance_mission/stations_reflector_16_to_0.yaml \
+  start_detector:=false
+
+4.3 只启动底盘 + 电磁，不启动相机和 Tag 检测器
+
+ros2 launch tag_distance_mission teach_sensors.launch.py \
+  references_file:=$HOME/wheeltec_ros2/calibration/tag_distance_mission/stations_reflector_16_to_0.yaml \
+  start_camera:=false \
+  start_detector:=false
+
+4.4 只启动电磁，不启动底盘、相机和 Tag 检测器
+
+ros2 launch tag_distance_mission teach_sensors.launch.py \
+  references_file:=$HOME/wheeltec_ros2/calibration/tag_distance_mission/stations_reflector_16_to_0.yaml \
+  start_base:=false \
+  start_camera:=false \
+  start_detector:=false
+
+4.5 只启动底盘，不启动相机、电磁和 Tag 检测器
+
+ros2 launch tag_distance_mission teach_sensors.launch.py \
+  references_file:=$HOME/wheeltec_ros2/calibration/tag_distance_mission/stations_reflector_16_to_0.yaml \
+  start_camera:=false \
+  start_line:=false \
+  start_detector:=false
+
+4.6 使用实际电磁串口
+
+ros2 launch tag_distance_mission teach_sensors.launch.py \
+  references_file:=$HOME/wheeltec_ros2/calibration/tag_distance_mission/stations_reflector_16_to_0.yaml \
+  start_camera:=false \
+  start_detector:=false \
+  line_port:=/dev/em_line_sensor
+
+说明：
+
+- start_*=true/false 只在启动时读取。
+- 要改变开关组合，必须先在原终端按 Ctrl+C 停止整个 teach_sensors launch，
+  再运行新的命令。
+- 即使 start_detector=false，launch 仍会读取 references_file，因此该文件必须
+  存在且有效。
+
+================================================================================
+5. 完整 tag_distance_mission 任务
+================================================================================
+
+前提：
+
+- 底盘、相机、电磁模块已经启动。
+- 参考文件有效。
+- 没有导航、遥控或独立倒车脚本占用 /cmd_vel。
+- 车辆位于 Tag 16 起点，摄像头看到 Tag 15，电磁模块沿线。
+
+启动任务环境：
+
+ros2 launch tag_distance_mission mission.launch.py \
+  references_file:=$HOME/wheeltec_ros2/calibration/tag_distance_mission/stations_reflector_16_to_0.yaml
+
+查看任务状态：
+
+ros2 topic echo /distance/status
+
+任务启动后先保持 IDLE。确认现场安全后开始：
+
+ros2 service call /distance/start std_srvs/srv/Trigger '{}'
+
+正常停车：
+
+ros2 service call /distance/stop std_srvs/srv/Trigger '{}'
+
+完成或报错后，确认车辆停止，再复位到 IDLE：
+
+ros2 service call /distance/reset std_srvs/srv/Trigger '{}'
+
+注意：/distance/stop 只发送停车和停止任务指令，任务节点仍是 /cmd_vel
+发布者。若要让独立倒车脚本接管，必须按 Ctrl+C 停止整个 mission.launch.py。
+
+================================================================================
+6. 独立倒车测试
+================================================================================
+
+先停止 mission.launch.py，保留底盘和电磁模块。
+
+只读检查，不发布速度：
+
+python3 ~/wheeltec_ros2/tools/reverse_line_test.py
+
+0.1 m/s、0.5 m 倒车：
+
+python3 ~/wheeltec_ros2/tools/reverse_line_test.py \
+  --run \
+  --speed 0.1 \
+  --distance 0.5
+
+默认双模块倒车参数：
+
+center_gain=0.002
+front_heading_gain=0.003
+front_heading_min_scale=0.75
+yaw_damping=0.25
+yaw_filter_sec=0.1
+turn_activation_error=5
+min_turn_radps=0.04
+
+手动调整辅助增益：
+
+python3 ~/wheeltec_ros2/tools/reverse_line_test.py \
+  --run \
+  --speed 0.1 \
+  --distance 0.5 \
+  --center-gain 0.002 \
+  --front-heading-gain 0.003 \
+  --front-heading-min-scale 0.75 \
+  --yaw-damping 0.25 \
+  --yaw-filter-sec 0.1 \
+  --turn-activation-error 5 \
+  --min-turn-radps 0.04
+
+参数含义：
+
+--center-gain
+  车体中心线横向位置修正增益。
+  默认 0.002；越大，中心线回线越快；允许范围：0.0001～0.01。
+
+--front-heading-gain
+  越大，航向偏差产生的辅助角速度越大。
+  建议范围：0.002～0.004；允许范围：0.0001～0.01。
+
+--front-heading-min-scale
+  低速时中心线和航向控制的最低比例。
+  默认 0.75；越小越柔和，越大反应越快；允许范围：0.1～1.0。
+
+--yaw-damping
+  对底盘实际角速度做反向阻尼，用于抑制左右回摆。
+  默认 0.25；允许范围：0～1。
+
+--yaw-filter-sec
+  实际角速度低通滤波时间常数。
+  默认 0.1 s；越小响应越快但更容易受噪声影响；允许范围：0.02～1 s。
+
+--turn-activation-error
+  启用最小有效转向的中心/航向误差阈值。
+  默认 5；允许范围：0.1～100。
+
+--min-turn-radps
+  超过阈值后允许的最小有效角速度，用于补偿底盘低速转向死区。
+  默认 0.04 rad/s；允许范围：0.005～0.15 rad/s。
+
+安全限制：
+
+- 最大角速度：0.15 rad/s
+- 角速度变化率：0.3 rad/s^2
+- 车头丢线：自动退回车尾单独控制
+- 车尾丢线：立即停车
+- Ctrl+C：停车退出
+
+日志：
+
+~/wheeltec_ros2/log/reverse_tests/<本次目录>/samples.csv
+~/wheeltec_ros2/log/reverse_tests/<本次目录>/summary.json
+
+重点观察 samples.csv：
+
+center_offset
+  前后探头归一后的车体中心线横向偏移。
+
+front_rear_drift
+  前后模块判断出的航向偏移。
+
+guidance_correction
+  中心线和航向控制产生的角速度。
+
+filtered_yaw_rate
+  用于阻尼的低通实际角速度。
+
+damping_correction
+  角速度阻尼产生的反向角速度。
+
+front_heading_correction
+  双模块总辅助角速度，等于 guidance 与 damping 之和。
+
+cmd_vx / cmd_wz
+  最终发给底盘的速度。
+
+odom_wz / odom_yaw
+  底盘反馈的实际角速度和航向。
+
+================================================================================
+7. 常用检查与手动停车
+================================================================================
+
+检查速度发布者：
+
+ros2 topic info /cmd_vel --verbose
+
+手动发送一次零速度：
+
+ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist \
+  "{linear: {x: 0.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}"
+
+检查里程计：
+
+ros2 topic echo /odom --once
+
+检查电磁双模块：
+
+ros2 topic echo /em_line_pair --once
+
+检查节点：
+
+ros2 node list
+
+检查当前参数：
+
+ros2 param get /tag_distance_mission reverse_front_heading_gain
+ros2 param get /tag_distance_mission reverse_heading_min_scale
+ros2 param get /tag_distance_mission reverse_center_gain
+ros2 param get /tag_distance_mission reverse_yaw_damping
+ros2 param get /tag_distance_mission reverse_turn_activation_error
+ros2 param get /tag_distance_mission reverse_min_effective_angular_radps
+
+注意：手动零速度不能永久压制仍在运行的任务节点。任务节点会在下一次控制周期
+继续发布速度，因此必须停止任务进程或调用 /distance/stop。
+
+================================================================================
+8. 编译本次修改后的 tag_distance_mission
+================================================================================
+
+cd ~/wheeltec_ros2
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+colcon build --packages-select tag_distance_mission
+source install/setup.bash
+
+编译完成后，新终端也要重新 source：
+
+source /opt/ros/humble/setup.bash
+source ~/wheeltec_ros2/install/setup.bash

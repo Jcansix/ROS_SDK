@@ -1,0 +1,388 @@
+[0.104s] Invoking command in '/home/wheeltec/wheeltec_ros2/src/build/turn_on_wheeltec_robot': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/wheeltec/wheeltec_ros2/install/simple_follower_ros2:/home/wheeltec/wheeltec_ros2/install/wheeltec_robot_keyboard:/home/wheeltec/wheeltec_ros2/install/wheeltec_dual_rtk_driver:/home/wheeltec/wheeltec_ros2/install/tf2_tools:/home/wheeltec/wheeltec_ros2/install/ollama_ros_chat:/home/wheeltec/wheeltec_ros2/install/nmea_navsat_driver:/home/wheeltec/wheeltec_ros2/install/nav2_waypoint_cycle:/home/wheeltec/wheeltec_ros2/install/nav2_simple_commander:/home/wheeltec/wheeltec_ros2/install/auto_recharge_ros2:/opt/tros/humble:/opt/ros/humble /usr/bin/cmake /home/wheeltec/wheeltec_ros2/src/turn_on_wheeltec_robot -DCMAKE_INSTALL_PREFIX=/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot
+[0.834s] -- The C compiler identification is GNU 11.4.0
+[1.489s] -- The CXX compiler identification is GNU 11.4.0
+[1.546s] -- Detecting C compiler ABI info
+[2.041s] -- Detecting C compiler ABI info - done
+[2.097s] -- Check for working C compiler: /usr/bin/cc - skipped
+[2.100s] -- Detecting C compile features
+[2.103s] -- Detecting C compile features - done
+[2.122s] -- Detecting CXX compiler ABI info
+[2.647s] -- Detecting CXX compiler ABI info - done
+[2.720s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[2.721s] -- Detecting CXX compile features
+[2.724s] -- Detecting CXX compile features - done
+[2.813s] -- Found ament_cmake: 1.3.11 (/opt/ros/humble/share/ament_cmake/cmake)
+[4.345s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[5.800s] -- Found geometry_msgs: 4.8.0 (/opt/ros/humble/share/geometry_msgs/cmake)
+[6.500s] -- Found rosidl_generator_c: 3.1.6 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[6.625s] -- Found rosidl_adapter: 3.1.6 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[6.773s] -- Found rosidl_generator_cpp: 3.1.6 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[6.975s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[7.248s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[7.670s] -- Found tf2_geometry_msgs: 0.25.12 (/opt/ros/humble/share/tf2_geometry_msgs/cmake)
+[7.949s] -- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)
+[7.956s] -- Found Eigen3: TRUE (found version "3.4.0") 
+[7.956s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[9.289s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[9.380s] -- Found rmw_fastrtps_cpp: 6.2.7 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[10.426s] -- Found OpenSSL: /usr/lib/aarch64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[10.642s] -- Found FastRTPS: /opt/ros/humble/include  
+[10.972s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[11.168s] -- Looking for pthread.h
+[11.669s] -- Looking for pthread.h - found
+[11.670s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[12.189s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[12.194s] -- Found Threads: TRUE  
+[13.379s] -- Found turtlesim: 1.4.2 (/opt/ros/humble/share/turtlesim/cmake)
+[13.503s] -- Found nav2_msgs: 1.1.6 (/home/wheeltec/wheeltec_ros2/install/nav2_msgs/share/nav2_msgs/cmake)
+[13.879s] -- Found rclpy: 3.3.16 (/opt/ros/humble/share/rclpy/cmake)
+[13.935s] -- Found sensor_msgs: 4.8.0 (/opt/ros/humble/share/sensor_msgs/cmake)
+[14.100s] -- Found std_srvs: 4.8.0 (/opt/ros/humble/share/std_srvs/cmake)
+[14.167s] -- Found wheeltec_robot_msg: 0.0.0 (/home/wheeltec/wheeltec_ros2/install/wheeltec_robot_msg/share/wheeltec_robot_msg/cmake)
+[14.269s] -- Found serial: 1.2.1 (/home/wheeltec/wheeltec_ros2/install/serial/share/serial/cmake)
+[14.337s] -- Found rosidl_default_generators: 1.2.0 (/opt/ros/humble/share/rosidl_default_generators/cmake)
+[16.673s] -- Found ament_cmake_ros: 0.10.0 (/opt/ros/humble/share/ament_cmake_ros/cmake)
+[19.490s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[20.588s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[20.803s] -- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+[20.874s] -- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+[21.155s] -- Found PythonLibs: /usr/lib/aarch64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+[21.156s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[21.156s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+[21.157s] -- Using PYTHON_LIBRARIES: /usr/lib/aarch64-linux-gnu/libpython3.10.so
+[21.361s] -- Found PythonExtra: .so  
+[22.032s] -- Found ament_lint_auto: 0.12.12 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[23.086s] -- Added test 'copyright' to check source files copyright and LICENSE
+[23.105s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[23.112s] -- Configured cppcheck include dirs: /home/wheeltec/wheeltec_ros2/src/turn_on_wheeltec_robot/include
+[23.112s] -- Configured cppcheck exclude dirs and/or files: 
+[23.128s] -- Added test 'cpplint' to check C / C++ code against the Google style
+[23.129s] -- Configured cpplint exclude dirs and/or files: 
+[23.140s] -- Added test 'flake8' to check Python code syntax and style conventions
+[23.152s] -- Added test 'lint_cmake' to check CMake code style
+[23.164s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[23.180s] -- Added test 'uncrustify' to check C / C++ code style
+[23.181s] -- Configured uncrustify additional arguments: 
+[23.192s] -- Added test 'xmllint' to check XML markup files
+[23.222s] -- Configuring done
+[23.423s] -- Generating done
+[23.491s] -- Build files have been written to: /home/wheeltec/wheeltec_ros2/src/build/turn_on_wheeltec_robot
+[23.593s] Invoked command in '/home/wheeltec/wheeltec_ros2/src/build/turn_on_wheeltec_robot' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/wheeltec/wheeltec_ros2/install/simple_follower_ros2:/home/wheeltec/wheeltec_ros2/install/wheeltec_robot_keyboard:/home/wheeltec/wheeltec_ros2/install/wheeltec_dual_rtk_driver:/home/wheeltec/wheeltec_ros2/install/tf2_tools:/home/wheeltec/wheeltec_ros2/install/ollama_ros_chat:/home/wheeltec/wheeltec_ros2/install/nmea_navsat_driver:/home/wheeltec/wheeltec_ros2/install/nav2_waypoint_cycle:/home/wheeltec/wheeltec_ros2/install/nav2_simple_commander:/home/wheeltec/wheeltec_ros2/install/auto_recharge_ros2:/opt/tros/humble:/opt/ros/humble /usr/bin/cmake /home/wheeltec/wheeltec_ros2/src/turn_on_wheeltec_robot -DCMAKE_INSTALL_PREFIX=/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot
+[23.604s] Invoking command in '/home/wheeltec/wheeltec_ros2/src/build/turn_on_wheeltec_robot': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/wheeltec/wheeltec_ros2/install/simple_follower_ros2:/home/wheeltec/wheeltec_ros2/install/wheeltec_robot_keyboard:/home/wheeltec/wheeltec_ros2/install/wheeltec_dual_rtk_driver:/home/wheeltec/wheeltec_ros2/install/tf2_tools:/home/wheeltec/wheeltec_ros2/install/ollama_ros_chat:/home/wheeltec/wheeltec_ros2/install/nmea_navsat_driver:/home/wheeltec/wheeltec_ros2/install/nav2_waypoint_cycle:/home/wheeltec/wheeltec_ros2/install/nav2_simple_commander:/home/wheeltec/wheeltec_ros2/install/auto_recharge_ros2:/opt/tros/humble:/opt/ros/humble /usr/bin/cmake --build /home/wheeltec/wheeltec_ros2/src/build/turn_on_wheeltec_robot -- -j8 -l8
+[23.770s] -- Found ament_cmake: 1.3.11 (/opt/ros/humble/share/ament_cmake/cmake)
+[24.849s] -- Found geometry_msgs: 4.8.0 (/opt/ros/humble/share/geometry_msgs/cmake)
+[24.981s] -- Found rosidl_generator_c: 3.1.6 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[24.996s] -- Found rosidl_adapter: 3.1.6 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[25.026s] -- Found rosidl_generator_cpp: 3.1.6 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[25.104s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[25.196s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[25.422s] -- Found tf2_geometry_msgs: 0.25.12 (/opt/ros/humble/share/tf2_geometry_msgs/cmake)
+[25.438s] -- Found eigen3_cmake_module: 0.1.1 (/opt/ros/humble/share/eigen3_cmake_module/cmake)
+[25.445s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[25.716s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[25.748s] -- Found rmw_fastrtps_cpp: 6.2.7 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[26.465s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[27.004s] -- Found turtlesim: 1.4.2 (/opt/ros/humble/share/turtlesim/cmake)
+[27.077s] -- Found nav2_msgs: 1.1.6 (/home/wheeltec/wheeltec_ros2/install/nav2_msgs/share/nav2_msgs/cmake)
+[27.309s] -- Found rclpy: 3.3.16 (/opt/ros/humble/share/rclpy/cmake)
+[27.310s] -- Found sensor_msgs: 4.8.0 (/opt/ros/humble/share/sensor_msgs/cmake)
+[27.405s] -- Found std_srvs: 4.8.0 (/opt/ros/humble/share/std_srvs/cmake)
+[27.452s] -- Found wheeltec_robot_msg: 0.0.0 (/home/wheeltec/wheeltec_ros2/install/wheeltec_robot_msg/share/wheeltec_robot_msg/cmake)
+[27.521s] -- Found serial: 1.2.1 (/home/wheeltec/wheeltec_ros2/install/serial/share/serial/cmake)
+[27.530s] -- Found rosidl_default_generators: 1.2.0 (/opt/ros/humble/share/rosidl_default_generators/cmake)
+[29.720s] -- Found ament_cmake_ros: 0.10.0 (/opt/ros/humble/share/ament_cmake_ros/cmake)
+[32.373s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[33.463s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[33.658s] -- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+[33.876s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[33.877s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+[33.877s] -- Using PYTHON_LIBRARIES: /usr/lib/aarch64-linux-gnu/libpython3.10.so
+[34.243s] -- Found ament_lint_auto: 0.12.12 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[34.744s] -- Added test 'copyright' to check source files copyright and LICENSE
+[34.752s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[34.758s] -- Configured cppcheck include dirs: /home/wheeltec/wheeltec_ros2/src/turn_on_wheeltec_robot/include
+[34.759s] -- Configured cppcheck exclude dirs and/or files: 
+[34.765s] -- Added test 'cpplint' to check C / C++ code against the Google style
+[34.766s] -- Configured cpplint exclude dirs and/or files: 
+[34.767s] -- Added test 'flake8' to check Python code syntax and style conventions
+[34.770s] -- Added test 'lint_cmake' to check CMake code style
+[34.772s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[34.779s] -- Added test 'uncrustify' to check C / C++ code style
+[34.779s] -- Configured uncrustify additional arguments: 
+[34.781s] -- Added test 'xmllint' to check XML markup files
+[34.790s] -- Configuring done
+[34.972s] -- Generating done
+[35.041s] -- Build files have been written to: /home/wheeltec/wheeltec_ros2/src/build/turn_on_wheeltec_robot
+[35.222s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_generator_c/rosidl_generator_c' has modification time 785871789 s in the future
+[35.279s] [  2%] [34m[1mGenerating C code for ROS interfaces[0m
+[35.293s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_generator_cpp/rosidl_generator_cpp' has modification time 785871791 s in the future
+[35.299s] gmake[2]: Warning: File '/home/wheeltec/wheeltec_ros2/src/turn_on_wheeltec_robot/src/wheeltec_robot.cpp' has modification time 787823210 s in the future
+[35.354s] [  5%] [34m[1mGenerating C++ code for ROS interfaces[0m
+[35.356s] [ 11%] [32mBuilding CXX object CMakeFiles/wheeltec_robot_node.dir/src/Quaternion_Solution.cpp.o[0m
+[35.357s] [ 11%] [32mBuilding CXX object CMakeFiles/wheeltec_robot_node.dir/src/wheeltec_robot.cpp.o[0m
+[35.416s] [ 11%] Built target ament_cmake_python_copy_turn_on_wheeltec_robot
+[37.341s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[37.351s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[37.362s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_generator_c/rosidl_generator_c' has modification time 785871786 s in the future
+[37.403s] [ 11%] Built target turn_on_wheeltec_robot__cpp
+[37.418s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_cpp/rosidl_typesupport_cpp' has modification time 785871779 s in the future
+[37.419s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_fastrtps_cpp/rosidl_typesupport_fastrtps_cpp' has modification time 753227942 s in the future
+[37.420s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_introspection_cpp/rosidl_typesupport_introspection_cpp' has modification time 785871790 s in the future
+[37.424s] [ 11%] [34m[1mGenerating C code for ROS interfaces[0m
+[37.479s] [ 17%] [34m[1mGenerating C++ introspection for ROS interfaces[0m
+[37.480s] [ 17%] [34m[1mGenerating C++ type support dispatch for ROS interfaces[0m
+[37.481s] [ 20%] [34m[1mGenerating C++ type support for eProsima Fast-RTPS[0m
+[37.660s] [01m[K/home/wheeltec/wheeltec_ros2/src/turn_on_wheeltec_robot/src/wheeltec_robot.cpp:734:70:[m[K [01;35m[Kwarning: [m[Kbackslash and newline separated by space
+[37.660s]   734 |   ("/set_charge",std::bind(&turn_on_robot::Set_Charge_Callback,this, \
+[37.661s]       |                                                                       
+[37.768s] running egg_info
+[37.773s] creating turn_on_wheeltec_robot.egg-info
+[37.775s] writing turn_on_wheeltec_robot.egg-info/PKG-INFO
+[37.776s] writing dependency_links to turn_on_wheeltec_robot.egg-info/dependency_links.txt
+[37.777s] writing top-level names to turn_on_wheeltec_robot.egg-info/top_level.txt
+[37.778s] writing manifest file 'turn_on_wheeltec_robot.egg-info/SOURCES.txt'
+[37.796s] reading manifest file 'turn_on_wheeltec_robot.egg-info/SOURCES.txt'
+[37.800s] writing manifest file 'turn_on_wheeltec_robot.egg-info/SOURCES.txt'
+[38.091s] [ 20%] Built target ament_cmake_python_build_turn_on_wheeltec_robot_egg
+[39.336s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[39.347s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_cpp/rosidl_typesupport_cpp' has modification time 785871777 s in the future
+[39.415s] [ 20%] [34m[1mGenerating C++ type support dispatch for ROS interfaces[0m
+[39.461s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[39.472s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_introspection_cpp/rosidl_typesupport_introspection_cpp' has modification time 785871788 s in the future
+[39.504s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[39.515s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_fastrtps_cpp/rosidl_typesupport_fastrtps_cpp' has modification time 753227940 s in the future
+[39.522s] [ 23%] [32mBuilding C object CMakeFiles/turn_on_wheeltec_robot__rosidl_generator_c.dir/rosidl_generator_c/turn_on_wheeltec_robot/msg/detail/position__functions.c.o[0m
+[39.540s] [ 23%] [34m[1mGenerating C++ introspection for ROS interfaces[0m
+[39.580s] [ 23%] [34m[1mGenerating C++ type support for eProsima Fast-RTPS[0m
+[39.854s] [ 26%] [32m[1mLinking C shared library libturn_on_wheeltec_robot__rosidl_generator_c.so[0m
+[40.074s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[40.140s] [ 26%] Built target turn_on_wheeltec_robot__rosidl_generator_c
+[40.155s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_fastrtps_c/rosidl_typesupport_fastrtps_c' has modification time 753227938 s in the future
+[40.156s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_introspection_c/rosidl_typesupport_introspection_c' has modification time 785871790 s in the future
+[40.157s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_c/rosidl_typesupport_c' has modification time 785871777 s in the future
+[40.219s] [ 29%] [34m[1mGenerating C introspection for ROS interfaces[0m
+[40.221s] [ 32%] [34m[1mGenerating C type support dispatch for ROS interfaces[0m
+[40.227s] [ 35%] [34m[1mGenerating C type support for eProsima Fast-RTPS[0m
+[41.265s] [ 38%] [32mBuilding CXX object CMakeFiles/turn_on_wheeltec_robot__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/turn_on_wheeltec_robot/msg/position__type_support.cpp.o[0m
+[41.592s] [ 41%] [32mBuilding CXX object CMakeFiles/turn_on_wheeltec_robot__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/turn_on_wheeltec_robot/msg/detail/position__type_support.cpp.o[0m
+[41.603s] [ 44%] [32mBuilding CXX object CMakeFiles/turn_on_wheeltec_robot__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/turn_on_wheeltec_robot/msg/detail/dds_fastrtps/position__type_support.cpp.o[0m
+[42.127s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[42.138s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_c/rosidl_typesupport_c' has modification time 785871775 s in the future
+[42.211s] [ 44%] [34m[1mGenerating C type support dispatch for ROS interfaces[0m
+[42.312s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[42.327s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_introspection_c/rosidl_typesupport_introspection_c' has modification time 785871787 s in the future
+[42.391s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[42.401s] [ 44%] [34m[1mGenerating C introspection for ROS interfaces[0m
+[42.406s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_typesupport_fastrtps_c/rosidl_typesupport_fastrtps_c' has modification time 753227935 s in the future
+[42.492s] [ 44%] [34m[1mGenerating C type support for eProsima Fast-RTPS[0m
+[43.123s] [ 47%] [32m[1mLinking CXX shared library libturn_on_wheeltec_robot__rosidl_typesupport_cpp.so[0m
+[43.335s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[43.405s] [ 47%] Built target turn_on_wheeltec_robot__rosidl_typesupport_cpp
+[44.215s] [ 50%] [32mBuilding CXX object CMakeFiles/turn_on_wheeltec_robot__rosidl_typesupport_c.dir/rosidl_typesupport_c/turn_on_wheeltec_robot/msg/position__type_support.cpp.o[0m
+[44.309s] [ 52%] [32m[1mLinking CXX shared library libturn_on_wheeltec_robot__rosidl_typesupport_introspection_cpp.so[0m
+[44.343s] [ 55%] [32m[1mLinking CXX shared library libturn_on_wheeltec_robot__rosidl_typesupport_fastrtps_cpp.so[0m
+[44.425s] [ 58%] [32m[1mLinking CXX shared library libturn_on_wheeltec_robot__rosidl_typesupport_c.so[0m
+[44.513s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[44.551s] [ 61%] [32mBuilding C object CMakeFiles/turn_on_wheeltec_robot__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/turn_on_wheeltec_robot/msg/detail/position__type_support.c.o[0m
+[44.582s] [ 61%] Built target turn_on_wheeltec_robot__rosidl_typesupport_introspection_cpp
+[44.618s] [ 64%] [32mBuilding CXX object CMakeFiles/turn_on_wheeltec_robot__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/turn_on_wheeltec_robot/msg/detail/position__type_support_c.cpp.o[0m
+[44.625s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[44.692s] [ 64%] Built target turn_on_wheeltec_robot__rosidl_typesupport_c
+[44.773s] [ 67%] [32m[1mLinking C shared library libturn_on_wheeltec_robot__rosidl_typesupport_introspection_c.so[0m
+[44.874s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[44.907s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[44.937s] [ 67%] Built target turn_on_wheeltec_robot__rosidl_typesupport_fastrtps_cpp
+[44.968s] [ 67%] Built target turn_on_wheeltec_robot__rosidl_typesupport_introspection_c
+[46.506s] [ 70%] [32m[1mLinking CXX shared library libturn_on_wheeltec_robot__rosidl_typesupport_fastrtps_c.so[0m
+[46.993s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[47.052s] [ 70%] Built target turn_on_wheeltec_robot__rosidl_typesupport_fastrtps_c
+[47.136s] gmake[2]: Warning: File '/home/wheeltec/wheeltec_ros2/src/turn_on_wheeltec_robot/msg/Position.msg' has modification time 787823198 s in the future
+[47.137s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[47.193s] [ 70%] Built target turn_on_wheeltec_robot
+[47.281s] gmake[2]: Warning: File '/opt/ros/humble/lib/rosidl_generator_py/rosidl_generator_py' has modification time 721238071 s in the future
+[47.339s] [ 73%] [34m[1mGenerating Python code for ROS interfaces[0m
+[49.647s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[49.708s] [ 73%] Built target turn_on_wheeltec_robot__py
+[49.794s] gmake[2]: Warning: File '/usr/lib/aarch64-linux-gnu/libpython3.10.so' has modification time 801680622 s in the future
+[49.851s] [ 76%] [32mBuilding C object CMakeFiles/turn_on_wheeltec_robot__rosidl_generator_py.dir/rosidl_generator_py/turn_on_wheeltec_robot/msg/_position_s.c.o[0m
+[50.534s] [ 79%] [32m[1mLinking C shared library rosidl_generator_py/turn_on_wheeltec_robot/libturn_on_wheeltec_robot__rosidl_generator_py.so[0m
+[50.756s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[50.813s] [ 79%] Built target turn_on_wheeltec_robot__rosidl_generator_py
+[50.901s] gmake[2]: Warning: File '/usr/lib/aarch64-linux-gnu/libpython3.10.so' has modification time 801680621 s in the future
+[50.902s] gmake[2]: Warning: File '/usr/lib/aarch64-linux-gnu/libpython3.10.so' has modification time 801680621 s in the future
+[50.904s] gmake[2]: Warning: File '/usr/lib/aarch64-linux-gnu/libpython3.10.so' has modification time 801680621 s in the future
+[50.958s] [ 85%] [32mBuilding C object CMakeFiles/turn_on_wheeltec_robot__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/turn_on_wheeltec_robot/_turn_on_wheeltec_robot_s.ep.rosidl_typesupport_c.c.o[0m
+[50.958s] [ 85%] [32mBuilding C object CMakeFiles/turn_on_wheeltec_robot__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/turn_on_wheeltec_robot/_turn_on_wheeltec_robot_s.ep.rosidl_typesupport_introspection_c.c.o[0m
+[50.968s] [ 88%] [32mBuilding C object CMakeFiles/turn_on_wheeltec_robot__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/turn_on_wheeltec_robot/_turn_on_wheeltec_robot_s.ep.rosidl_typesupport_fastrtps_c.c.o[0m
+[51.531s] [ 94%] [32m[1mLinking C shared library rosidl_generator_py/turn_on_wheeltec_robot/turn_on_wheeltec_robot_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so[0m
+[51.532s] [ 94%] [32m[1mLinking C shared library rosidl_generator_py/turn_on_wheeltec_robot/turn_on_wheeltec_robot_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so[0m
+[51.563s] [ 97%] [32m[1mLinking C shared library rosidl_generator_py/turn_on_wheeltec_robot/turn_on_wheeltec_robot_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so[0m
+[51.707s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[51.708s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[51.744s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[51.765s] [ 97%] Built target turn_on_wheeltec_robot__rosidl_typesupport_c__pyext
+[51.766s] [ 97%] Built target turn_on_wheeltec_robot__rosidl_typesupport_introspection_c__pyext
+[51.804s] [ 97%] Built target turn_on_wheeltec_robot__rosidl_typesupport_fastrtps_c__pyext
+[54.395s] [01m[K/home/wheeltec/wheeltec_ros2/src/turn_on_wheeltec_robot/src/wheeltec_robot.cpp:[m[K In member function ‘[01m[Kbool turn_on_robot::Get_Sensor_Data()[m[K’:
+[54.395s] [01m[K/home/wheeltec/wheeltec_ros2/src/turn_on_wheeltec_robot/src/wheeltec_robot.cpp:381:50:[m[K [01;35m[Kwarning: [m[KISO C++ forbids variable length array ‘[01m[KReceive_Data_Tr[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wvla-Wvla]8;;[m[K]
+[54.396s]   381 |   uint8_t Receive_Data_Pr[RECEIVE_DATA_SIZE]={0},[01;35m[KReceive_Data_Tr[m[K[temp]={0}; //Temporary variable to save the data of the lower machine //临时变量，保存下位机数据
+[54.396s]       |                                                  [01;35m[K^~~~~~~~~~~~~~~[m[K
+[113.574s] [100%] [32m[1mLinking CXX executable wheeltec_robot_node[0m
+[120.235s] gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[120.294s] [100%] Built target wheeltec_robot_node
+[120.387s] Invoked command in '/home/wheeltec/wheeltec_ros2/src/build/turn_on_wheeltec_robot' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/wheeltec/wheeltec_ros2/install/simple_follower_ros2:/home/wheeltec/wheeltec_ros2/install/wheeltec_robot_keyboard:/home/wheeltec/wheeltec_ros2/install/wheeltec_dual_rtk_driver:/home/wheeltec/wheeltec_ros2/install/tf2_tools:/home/wheeltec/wheeltec_ros2/install/ollama_ros_chat:/home/wheeltec/wheeltec_ros2/install/nmea_navsat_driver:/home/wheeltec/wheeltec_ros2/install/nav2_waypoint_cycle:/home/wheeltec/wheeltec_ros2/install/nav2_simple_commander:/home/wheeltec/wheeltec_ros2/install/auto_recharge_ros2:/opt/tros/humble:/opt/ros/humble /usr/bin/cmake --build /home/wheeltec/wheeltec_ros2/src/build/turn_on_wheeltec_robot -- -j8 -l8
+[120.461s] Invoking command in '/home/wheeltec/wheeltec_ros2/src/build/turn_on_wheeltec_robot': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/wheeltec/wheeltec_ros2/install/simple_follower_ros2:/home/wheeltec/wheeltec_ros2/install/wheeltec_robot_keyboard:/home/wheeltec/wheeltec_ros2/install/wheeltec_dual_rtk_driver:/home/wheeltec/wheeltec_ros2/install/tf2_tools:/home/wheeltec/wheeltec_ros2/install/ollama_ros_chat:/home/wheeltec/wheeltec_ros2/install/nmea_navsat_driver:/home/wheeltec/wheeltec_ros2/install/nav2_waypoint_cycle:/home/wheeltec/wheeltec_ros2/install/nav2_simple_commander:/home/wheeltec/wheeltec_ros2/install/auto_recharge_ros2:/opt/tros/humble:/opt/ros/humble /usr/bin/cmake --install /home/wheeltec/wheeltec_ros2/src/build/turn_on_wheeltec_robot
+[120.518s] -- Install configuration: ""
+[120.519s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/ament_index/resource_index/rosidl_interfaces/turn_on_wheeltec_robot
+[120.520s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot
+[120.520s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg
+[120.521s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail
+[120.521s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/position__type_support.h
+[120.522s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/position__functions.h
+[120.522s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/position__functions.c
+[120.523s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/position__struct.h
+[120.523s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/position.h
+[120.524s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/rosidl_generator_c__visibility_control.h
+[120.524s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/environment/library_path.sh
+[120.525s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/environment/library_path.dsv
+[120.526s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_generator_c.so
+[120.527s] -- Set runtime path of "/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_generator_c.so" to ""
+[120.527s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot
+[120.528s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg
+[120.528s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail
+[120.529s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/position__rosidl_typesupport_fastrtps_c.h
+[120.529s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[120.530s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_typesupport_fastrtps_c.so
+[120.530s] -- Set runtime path of "/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_typesupport_fastrtps_c.so" to ""
+[120.531s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot
+[120.531s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg
+[120.532s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail
+[120.532s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/position__builder.hpp
+[120.533s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/position__traits.hpp
+[120.533s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/position__type_support.hpp
+[120.534s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/position__struct.hpp
+[120.534s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/rosidl_generator_cpp__visibility_control.hpp
+[120.535s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/position.hpp
+[120.535s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot
+[120.536s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg
+[120.536s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[120.537s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail
+[120.537s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/position__rosidl_typesupport_fastrtps_cpp.hpp
+[120.538s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/dds_fastrtps
+[120.538s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_typesupport_fastrtps_cpp.so
+[120.539s] -- Set runtime path of "/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_typesupport_fastrtps_cpp.so" to ""
+[120.539s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot
+[120.540s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg
+[120.540s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail
+[120.541s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/position__type_support.c
+[120.541s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/position__rosidl_typesupport_introspection_c.h
+[120.542s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[120.542s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_typesupport_introspection_c.so
+[120.543s] -- Set runtime path of "/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_typesupport_introspection_c.so" to ""
+[120.543s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_typesupport_c.so
+[120.544s] -- Set runtime path of "/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_typesupport_c.so" to ""
+[120.544s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot
+[120.545s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg
+[120.545s] -- Up-to-date: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail
+[120.545s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/position__rosidl_typesupport_introspection_cpp.hpp
+[120.546s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/include/turn_on_wheeltec_robot/turn_on_wheeltec_robot/msg/detail/position__type_support.cpp
+[120.546s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_typesupport_introspection_cpp.so
+[120.547s] -- Set runtime path of "/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_typesupport_introspection_cpp.so" to ""
+[120.547s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_typesupport_cpp.so
+[120.548s] -- Set runtime path of "/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_typesupport_cpp.so" to ""
+[120.548s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/environment/pythonpath.sh
+[120.549s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/environment/pythonpath.dsv
+[120.549s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot-0.0.0-py3.10.egg-info
+[120.550s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot-0.0.0-py3.10.egg-info/top_level.txt
+[120.550s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot-0.0.0-py3.10.egg-info/PKG-INFO
+[120.551s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot-0.0.0-py3.10.egg-info/dependency_links.txt
+[120.551s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot-0.0.0-py3.10.egg-info/SOURCES.txt
+[120.552s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot
+[120.552s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/turn_on_wheeltec_robot_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so
+[120.553s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/_turn_on_wheeltec_robot_s.ep.rosidl_typesupport_introspection_c.c
+[120.553s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/_turn_on_wheeltec_robot_s.ep.rosidl_typesupport_c.c
+[120.554s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/__init__.py
+[120.554s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/msg
+[120.555s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/msg/__init__.py
+[120.555s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/msg/_position.py
+[120.556s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/msg/_position_s.c
+[120.556s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/turn_on_wheeltec_robot_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so
+[120.557s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/libturn_on_wheeltec_robot__rosidl_generator_py.so
+[120.557s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/turn_on_wheeltec_robot_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so
+[120.557s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/_turn_on_wheeltec_robot_s.ep.rosidl_typesupport_fastrtps_c.c
+[120.897s] Listing '/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot'...
+[120.898s] Compiling '/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/__init__.py'...
+[120.899s] Listing '/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/msg'...
+[120.900s] Compiling '/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/msg/__init__.py'...
+[120.900s] Compiling '/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/msg/_position.py'...
+[120.939s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/turn_on_wheeltec_robot_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so
+[120.940s] -- Set runtime path of "/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/turn_on_wheeltec_robot_s__rosidl_typesupport_fastrtps_c.cpython-310-aarch64-linux-gnu.so" to ""
+[120.941s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/turn_on_wheeltec_robot_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so
+[120.942s] -- Set runtime path of "/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/turn_on_wheeltec_robot_s__rosidl_typesupport_introspection_c.cpython-310-aarch64-linux-gnu.so" to ""
+[120.943s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/turn_on_wheeltec_robot_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so
+[120.944s] -- Set runtime path of "/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/local/lib/python3.10/dist-packages/turn_on_wheeltec_robot/turn_on_wheeltec_robot_s__rosidl_typesupport_c.cpython-310-aarch64-linux-gnu.so" to ""
+[120.944s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_generator_py.so
+[120.945s] -- Set runtime path of "/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/libturn_on_wheeltec_robot__rosidl_generator_py.so" to ""
+[120.946s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/msg/Position.idl
+[120.946s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/msg/Position.msg
+[120.947s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/turn_on_wheeltec_robot/wheeltec_robot_node
+[120.986s] -- Set runtime path of "/home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/lib/turn_on_wheeltec_robot/wheeltec_robot_node" to ""
+[120.987s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/launch
+[120.987s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/launch/robot_mode_description.launch.py
+[120.988s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/launch/wheeltec_ekf.launch.py
+[120.989s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/launch/wheeltec_camera.launch.py
+[120.989s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/launch/include
+[120.990s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/launch/include/turn_on_wheeltec_robot_h30imu.launch.py
+[120.990s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/launch/include/base_serial_h30imu.launch.py
+[120.991s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/launch/wheeltec_lidar.launch.py
+[120.992s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/launch/wheeltec_sensors.launch.py
+[120.992s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/launch/turn_on_wheeltec_robot.launch.py
+[120.993s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/launch/__pycache__
+[120.994s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/launch/__pycache__/testtwo.launch.cpython-38.pyc
+[120.994s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/launch/base_serial.launch.py
+[120.995s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/launch/robot_mode_description_minibot.launch.py
+[120.995s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/config
+[120.996s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/config/camera_info.yaml
+[120.997s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/config/ekf.yaml
+[120.997s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/config/ekf_carto.yaml
+[120.999s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/config/imu.yaml
+[121.000s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/ament_index/resource_index/package_run_dependencies/turn_on_wheeltec_robot
+[121.001s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/ament_index/resource_index/parent_prefix_path/turn_on_wheeltec_robot
+[121.001s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/environment/ament_prefix_path.sh
+[121.002s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/environment/ament_prefix_path.dsv
+[121.003s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/environment/path.sh
+[121.003s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/environment/path.dsv
+[121.004s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/local_setup.bash
+[121.004s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/local_setup.sh
+[121.005s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/local_setup.zsh
+[121.006s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/local_setup.dsv
+[121.006s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/package.dsv
+[121.007s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/ament_index/resource_index/packages/turn_on_wheeltec_robot
+[121.008s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/export_turn_on_wheeltec_robot__rosidl_generator_cExport.cmake
+[121.008s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/export_turn_on_wheeltec_robot__rosidl_generator_cExport-noconfig.cmake
+[121.009s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/export_turn_on_wheeltec_robot__rosidl_typesupport_fastrtps_cExport.cmake
+[121.010s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/export_turn_on_wheeltec_robot__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[121.010s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/export_turn_on_wheeltec_robot__rosidl_generator_cppExport.cmake
+[121.011s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/export_turn_on_wheeltec_robot__rosidl_typesupport_fastrtps_cppExport.cmake
+[121.012s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/export_turn_on_wheeltec_robot__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[121.012s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/turn_on_wheeltec_robot__rosidl_typesupport_introspection_cExport.cmake
+[121.013s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/turn_on_wheeltec_robot__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[121.014s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/turn_on_wheeltec_robot__rosidl_typesupport_cExport.cmake
+[121.014s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/turn_on_wheeltec_robot__rosidl_typesupport_cExport-noconfig.cmake
+[121.015s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/turn_on_wheeltec_robot__rosidl_typesupport_introspection_cppExport.cmake
+[121.015s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/turn_on_wheeltec_robot__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[121.016s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/turn_on_wheeltec_robot__rosidl_typesupport_cppExport.cmake
+[121.017s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/turn_on_wheeltec_robot__rosidl_typesupport_cppExport-noconfig.cmake
+[121.017s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/export_turn_on_wheeltec_robot__rosidl_generator_pyExport.cmake
+[121.018s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/export_turn_on_wheeltec_robot__rosidl_generator_pyExport-noconfig.cmake
+[121.019s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/rosidl_cmake-extras.cmake
+[121.019s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/ament_cmake_export_include_directories-extras.cmake
+[121.020s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/ament_cmake_export_libraries-extras.cmake
+[121.020s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/ament_cmake_export_targets-extras.cmake
+[121.021s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[121.021s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/ament_cmake_export_dependencies-extras.cmake
+[121.022s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[121.023s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/turn_on_wheeltec_robotConfig.cmake
+[121.023s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/cmake/turn_on_wheeltec_robotConfig-version.cmake
+[121.024s] -- Installing: /home/wheeltec/wheeltec_ros2/src/install/turn_on_wheeltec_robot/share/turn_on_wheeltec_robot/package.xml
+[121.034s] Invoked command in '/home/wheeltec/wheeltec_ros2/src/build/turn_on_wheeltec_robot' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/wheeltec/wheeltec_ros2/install/simple_follower_ros2:/home/wheeltec/wheeltec_ros2/install/wheeltec_robot_keyboard:/home/wheeltec/wheeltec_ros2/install/wheeltec_dual_rtk_driver:/home/wheeltec/wheeltec_ros2/install/tf2_tools:/home/wheeltec/wheeltec_ros2/install/ollama_ros_chat:/home/wheeltec/wheeltec_ros2/install/nmea_navsat_driver:/home/wheeltec/wheeltec_ros2/install/nav2_waypoint_cycle:/home/wheeltec/wheeltec_ros2/install/nav2_simple_commander:/home/wheeltec/wheeltec_ros2/install/auto_recharge_ros2:/opt/tros/humble:/opt/ros/humble /usr/bin/cmake --install /home/wheeltec/wheeltec_ros2/src/build/turn_on_wheeltec_robot

@@ -1,0 +1,8 @@
+single_edge_mission:
+  ros__parameters:
+    tag_topic: /grid/tag_id
+    follow_enable_topic: /em_line_follow_enable
+    cmd_vel_topic: /cmd_vel
+    status_topic: /grid/single_edge_status
+    start_tag_id: 0
+    goal_tag_id: 1
